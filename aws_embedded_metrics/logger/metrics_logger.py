@@ -21,13 +21,11 @@ Config = get_config()
 
 
 class MetricsLogger:
-    def __init__(
-        self,
-        resolve_environment: Callable[..., Awaitable[Environment]],
-        context: MetricsContext = None,
-    ):
+    def __init__(self, resolve_environment: Callable[..., Awaitable[Environment
+        ]], context: MetricsContext=None):
+        """TODO: Implement this function"""
         self.resolve_environment = resolve_environment
-        self.context: MetricsContext = context or MetricsContext.empty()
+        self.context = context if context is not None else MetricsContext()
 
     async def flush(self) -> None:
         # resolve the environment and get the sink
