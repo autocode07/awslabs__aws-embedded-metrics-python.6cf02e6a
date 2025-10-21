@@ -17,7 +17,7 @@ from aws_embedded_metrics.logger.metric import Metric
 from typing import List, Dict, Any
 
 
-class MetricsContext(object):
+class MetricsContext():
     """
     Stores metrics and their associated properties and dimensions.
     """
