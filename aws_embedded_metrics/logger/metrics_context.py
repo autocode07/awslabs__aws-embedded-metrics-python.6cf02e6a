@@ -79,7 +79,7 @@ class MetricsContext(object):
         self.should_use_default_dimensions = False
         self.dimensions = dimensionSets
 
-    def set_default_dimensions(self, default_dimensions: Dict) -> None:
+    def set_default_dimensions(self, default_dimensions: Dict) ->None:
         """
         Sets default dimensions for all other dimensions that get added
         to the context.
@@ -88,7 +88,8 @@ class MetricsContext(object):
         If custom dimensions are specified, they will be prepended with
         the default dimensions.
         """
-        self.default_dimensions = default_dimensions
+        self.default_dimensions = default_dimensions or {}
+        self.should_use_default_dimensions = True
 
     def set_property(self, key: str, value: Any) -> None:
         self.properties[key] = value
